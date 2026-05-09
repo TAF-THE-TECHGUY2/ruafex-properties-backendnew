@@ -1,0 +1,16 @@
+[Unit]
+Description=Raulfex Laravel Queue Worker
+After=network.target
+
+[Service]
+Type=simple
+User=nginx
+Group=nginx
+Restart=always
+RestartSec=5
+WorkingDirectory=/var/www/raufex/admin-platform
+ExecStart=/usr/bin/php artisan queue:work --sleep=3 --tries=3 --timeout=120 --max-time=3600
+ExecReload=/usr/bin/php artisan queue:restart
+
+[Install]
+WantedBy=multi-user.target

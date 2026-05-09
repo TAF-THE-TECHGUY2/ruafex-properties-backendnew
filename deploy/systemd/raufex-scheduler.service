@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Laravel Scheduler
+After=network.target
+
+[Service]
+Type=oneshot
+User=nginx
+Group=nginx
+WorkingDirectory=/var/www/raufex/admin-platform
+ExecStart=/usr/bin/php artisan schedule:run
